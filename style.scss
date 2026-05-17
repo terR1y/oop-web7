@@ -1,0 +1,896 @@
+@font-face {
+  font-family: "dsjapn";
+  src: url("fonts/dsjapn.ttf") format("truetype");
+}
+$heading: "dsjapn", sans-serif;
+
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap");
+
+@mixin heading-font {
+  font-family: $heading;
+  font-size: 2vw;
+  font-weight: bold;
+  color: $pink;
+}
+
+@mixin cursor {
+  cursor:
+    url(./img/cursor/pointer.svg) 1 1,
+    auto;
+}
+
+@mixin shadow {
+  box-shadow: rgba(0, 0, 0, 0.6) 0px 5px 15px;
+}
+
+@mixin body-font {
+  font-family: "Space Grotesk", sans-serif;
+  color: $light-gray;
+}
+
+$pink: #dc7b9c;
+$light-gray: #e9e4e5;
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+
+  cursor:
+    url(./img/cursor/default.svg) 1 1,
+    auto;
+  &::selection {
+    background-color: $pink;
+    color: $light-gray;
+  }
+}
+
+body {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @include heading-font;
+  }
+  p,
+  span,
+  a {
+    @include body-font;
+  }
+  a {
+    @include cursor;
+  }
+
+  background-color: $pink;
+  padding: 40px;
+  main {
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: space-between;
+
+    height: 3320px;
+
+    position: relative;
+    width: 100%;
+    section {
+      width: 100%;
+      background-color: $light-gray;
+      margin-bottom: 40px;
+
+      &:nth-child(1) {
+        position: relative;
+        border-radius: 50px;
+        height: 740px;
+
+        overflow: hidden;
+
+        padding: 20px;
+
+        .hero {
+          position: relative;
+          background-image: url(./img/hero-header.jpg);
+          background-repeat: no-repeat;
+          background-size: cover;
+          background-position: center;
+          height: 700px;
+          border-radius: 30px;
+
+          &::before {
+            content: "";
+            background: radial-gradient(
+              circle at 100% 0,
+              transparent 50px,
+              $light-gray 0
+            );
+            position: absolute;
+            width: 500px;
+            height: 55px;
+            bottom: -5px;
+            left: 0px;
+          }
+          &::after {
+            content: "";
+            background: radial-gradient(
+              circle at 100% 0,
+              transparent 50px,
+              $light-gray 0
+            );
+            position: absolute;
+            width: 51px;
+            height: 50px;
+            bottom: 380px;
+            left: -2px;
+          }
+
+          nav {
+            padding: 20px;
+            box-sizing: border-box;
+            height: 15%;
+
+            display: flex;
+            justify-content: space-between;
+
+            width: 50%;
+            .logo {
+              background-color: $light-gray;
+              border-radius: 50%;
+              height: 100%;
+              width: 65px;
+
+              display: flex;
+              justify-content: center;
+              align-items: start;
+              @include shadow;
+
+              img {
+                width: 55px;
+                height: 55px;
+
+                object-fit: cover;
+                object-position: center;
+                @include cursor;
+              }
+            }
+
+            .navbar {
+              height: 100%;
+              background-color: $light-gray;
+              width: 85%;
+              border-radius: 50px;
+
+              padding: 5px 20px;
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+
+              @include shadow;
+
+              a {
+                background-color: $pink;
+                padding: 10px 25px;
+                border-radius: 20px;
+
+                font-size: 1.2vw;
+
+                font-family: $heading;
+                font-weight: normal;
+                text-decoration: none;
+
+                &:active {
+                  background-color: darken($pink, 10%);
+                }
+              }
+            }
+          }
+          .copyright {
+            background-color: $light-gray;
+            height: 100px;
+            width: 450px;
+            border-radius: 0 0 0 30px;
+            padding: 20px;
+
+            padding-left: 40px;
+
+            position: absolute;
+            right: 0;
+            top: 0;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+
+            &::after {
+              content: "";
+              background: radial-gradient(
+                circle at 0 100%,
+                transparent 50px,
+                $light-gray 0
+              );
+              position: absolute;
+              width: 51px;
+              height: 50px;
+              top: 0;
+              left: -48.5px;
+            }
+            &::before {
+              content: "";
+              background: radial-gradient(
+                circle at 0 100%,
+                transparent 50px,
+                $light-gray 0
+              );
+              position: absolute;
+              width: 51px;
+              height: 50px;
+              bottom: -48px;
+              right: -1.5px;
+            }
+            a,
+            p {
+              color: $pink;
+            }
+            a {
+              @include heading-font;
+              @include cursor;
+              color: darken($pink, 10%);
+            }
+          }
+          .title {
+            text-align: right;
+            width: 65%;
+
+            padding: 40px;
+
+            position: absolute;
+            right: 0;
+            bottom: 0;
+
+            h1 {
+              font-size: 8vw;
+              color: $light-gray;
+              text-transform: uppercase;
+            }
+            p {
+              font-size: 2vw;
+              color: $light-gray;
+              text-shadow: 0px 0px 20px rgba(0, 0, 0, 0.863);
+            }
+          }
+        }
+        .report {
+          position: absolute;
+
+          bottom: 0;
+
+          padding: 20px 40px 40px 10px;
+
+          border-top-right-radius: 30px;
+
+          background-color: $light-gray;
+          width: 450px;
+          height: 400px;
+
+          box-sizing: border-box;
+
+          h4 {
+            width: 100%;
+            text-align: center;
+
+            font-size: 3vw;
+            color: darken($pink, 10%);
+          }
+          a {
+            width: 100%;
+            height: 100%;
+
+            display: flex;
+            flex-flow: column wrap;
+            justify-content: space-between;
+            align-items: center;
+            img {
+              width: 100%;
+              height: 70%;
+              object-fit: cover;
+
+              border-top-right-radius: 30px;
+
+              @include cursor;
+            }
+            button {
+              background-color: darken($pink, 10%);
+              border: none;
+              padding: 5px 20px;
+              border-radius: 0 30px 30px;
+
+              width: 100%;
+
+              font-size: 1.5vw;
+              color: $light-gray;
+
+              @include cursor;
+
+              &:active {
+                background-color: darken($pink, 10%);
+              }
+            }
+          }
+        }
+      }
+      &:not(:nth-child(1)) {
+        height: 400px;
+
+        padding: 30px;
+        border-radius: 50px;
+
+        display: flex;
+        flex-flow: column wrap;
+        justify-content: space-between;
+        align-items: start;
+
+        .task-canva {
+          background-color: darken($light-gray, 10%);
+          height: 80%;
+          width: 100%;
+          border-radius: 30px;
+          padding: 20px;
+        }
+
+        h1 {
+          color: darken($pink, 10%);
+        }
+      }
+      &:nth-child(2) {
+        width: 47%;
+
+        .task-canva {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+
+          button {
+            @include cursor;
+            padding: 40px;
+
+            border: none;
+            border-radius: 30px;
+
+            font-size: 2vw;
+
+            transition: all 0.3s ease;
+            color: $light-gray;
+            background-color: $pink;
+
+            &:hover {
+              background-color: darken($pink, 10%);
+              box-shadow: 0px 0px 20px $pink;
+              transform: scale(1.05);
+            }
+          }
+        }
+      }
+      &:nth-child(3) {
+        width: 47%;
+        .task-canva {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+
+          img {
+            width: 150px;
+            height: 150px;
+            transform: translateY(50px) scaleY(0.8);
+            opacity: 0.3;
+            transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+          }
+          &:hover img {
+            transform: translateY(0) scaleY(1);
+            opacity: 1;
+          }
+        }
+      }
+      &:nth-child(4) {
+        height: 570px;
+        .task-canva {
+          height: 450px;
+          background-image: url(./img/task3/task3-her.png);
+          background-repeat: no-repeat;
+          background-size: cover;
+          background-position: center;
+          overflow: hidden;
+
+          position: relative;
+          img {
+            position: absolute;
+            left: calc(50% - 150px);
+            top: 100px;
+            width: 150px;
+            transition: all 1s ease-in-out;
+          }
+          &:hover {
+            img {
+              &:nth-child(1) {
+                left: 90px;
+                top: 280px;
+                width: 90px;
+                z-index: 1;
+              }
+              &:nth-child(2) {
+                left: auto;
+                right: 20px;
+                top: 325px;
+                width: 200px;
+              }
+              &:nth-child(3) {
+                left: auto;
+                right: 200px;
+                top: 280px;
+                width: 120px;
+              }
+              &:nth-child(4) {
+                left: auto;
+                right: 80px;
+                top: 120px;
+                width: 120px;
+              }
+              &:nth-child(5) {
+                left: auto;
+                right: 40px;
+                top: 20px;
+                width: 120px;
+              }
+              &:nth-child(6) {
+                left: auto;
+                right: 250px;
+                top: 120px;
+                width: 120px;
+              }
+              &:nth-child(7) {
+                left: auto;
+                right: 320px;
+                top: 40px;
+                width: 100px;
+              }
+              &:nth-child(8) {
+                left: auto;
+                right: 500px;
+                top: 10px;
+                width: 120px;
+              }
+              &:nth-child(9) {
+                left: 300px;
+                top: 40px;
+                width: 120px;
+              }
+
+              &:nth-child(10) {
+                left: 500px;
+                top: 120px;
+                width: 120px;
+              }
+              &:nth-child(11) {
+                left: 350px;
+                top: 300px;
+                width: 100px;
+              }
+              &:nth-child(12) {
+                left: 100px;
+                top: 340px;
+                width: 120px;
+                z-index: 1;
+              }
+              &:nth-child(13) {
+                left: 180px;
+                top: 280px;
+                width: 120px;
+              }
+              &:nth-child(14) {
+                left: 40px;
+                top: 100px;
+                width: 160px;
+              }
+              &:nth-child(15) {
+                left: -50px;
+                top: 30px;
+                width: 100px;
+              }
+              &:nth-child(16) {
+                left: -40px;
+                top: auto;
+                bottom: -40px;
+                width: 100px;
+              }
+              &:nth-child(17) {
+                left: 400px;
+                top: auto;
+                bottom: -60px;
+                width: 100px;
+              }
+              &:nth-child(18) {
+                left: 880px;
+                top: auto;
+                bottom: 20px;
+                width: 80px;
+              }
+              &:nth-child(19) {
+                left: 200px;
+                top: auto;
+                bottom: 180px;
+                width: 120px;
+              }
+              &:nth-child(20) {
+                left: auto;
+                right: 180px;
+                top: 40px;
+                width: 90px;
+              }
+              &:nth-child(21) {
+                left: auto;
+                right: 20px;
+                top: 260px;
+                width: 90px;
+              }
+              &:nth-child(22) {
+                left: auto;
+                right: 400px;
+                top: 200px;
+                width: 90px;
+              } //TODO
+
+              &:nth-child(23) {
+                left: 600px;
+                top: 30px;
+                width: 70px;
+              }
+              &:nth-child(24) {
+                left: auto;
+                right: 200px;
+                top: 80px;
+                width: 70px;
+              }
+              &:nth-child(25) {
+                left: auto;
+                right: 250px;
+                bottom: 10px;
+                top: auto;
+                width: 40px;
+              }
+              &:nth-child(26) {
+                left: 340px;
+                top: 120px;
+                width: 120px;
+              }
+              &:nth-child(27) {
+                left: 120px;
+                top: 220px;
+                width: 80px;
+              }
+            }
+          }
+        }
+      }
+      &:nth-child(5) {
+        width: 65%;
+        height: 1500px;
+        .task-canva {
+          height: 95%;
+          background-image:
+            url(./img/task4/garland.png), url(./img/task4/left-door.png),
+            url(./img/task4/right-door.png), url(./img/task4/task6-bg.jpg);
+
+          background-size: 1200px, 770px, 770px, cover;
+          background-position:
+            -45px -400px,
+            -340px 0,
+            430px 0,
+            top;
+          background-repeat: no-repeat;
+          transition: all 0.5s ease;
+
+          &:hover {
+            background-position:
+              -45px -400px,
+              -600px 0,
+              700px 0,
+              top;
+          }
+        }
+      }
+      &:nth-child(6) {
+        width: 33%;
+        height: 420px;
+        margin: 0;
+        .task-canva {
+          background-image: url(./img/task5/1.png);
+          background-repeat: no-repeat;
+          background-size: cover;
+          background-position: center;
+          animation: task5 2s ease infinite;
+
+          @keyframes task5 {
+            0% {
+              background-image: url(./img/task5/1.png);
+            }
+            10% {
+              background-image: url(./img/task5/2.png);
+            }
+            20% {
+              background-image: url(./img/task5/3.png);
+            }
+            30% {
+              background-image: url(./img/task5/4.png);
+            }
+            40% {
+              background-image: url(./img/task5/5.png);
+            }
+            60% {
+              background-image: url(./img/task5/6.png);
+            }
+            70% {
+              background-image: url(./img/task5/7.png);
+            }
+            80% {
+              background-image: url(./img/task5/8.png);
+            }
+            100% {
+              background-image: url(./img/task5/1.png);
+            }
+          }
+        }
+      }
+      &:nth-child(7) {
+        width: 33%;
+        height: 250px;
+
+        position: relative;
+        left: 932px;
+        bottom: 1100px;
+
+        .task-canva {
+          position: relative;
+          width: 100%;
+
+          overflow: hidden;
+
+          .square {
+            height: 40px;
+            width: 40px;
+
+            position: absolute;
+            animation: task6 4s ease infinite;
+
+            @keyframes task6 {
+              0% {
+                left: 0;
+                top: 0;
+                background-color: red;
+              }
+              25% {
+                left: 360px;
+                top: 0;
+                background-color: green;
+              }
+              50% {
+                left: 360px;
+                top: 112px;
+                background-color: blue;
+              }
+              75% {
+                left: 0;
+                top: 112px;
+
+                background-color: yellow;
+              }
+              100% {
+                left: 0;
+                top: 0;
+                background-color: red;
+              }
+            }
+          }
+        }
+      }
+      &:nth-child(8) {
+        height: 800px;
+        width: 33%;
+
+        position: relative;
+        bottom: 830px;
+
+        .task-canva {
+          height: 90%;
+
+          background-image: url(./img/task7/task7.png);
+          background-repeat: no-repeat;
+          background-size: cover;
+          background-position: center;
+
+          position: relative;
+
+          &::after {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image:
+              url(./img/task7/seagrass/1.png), url(./img/task7/seagrass/2.png),
+              url(./img/task7/fish/1.png), url(./img/task7/fish/2.png),
+              url(./img/task7/fish/3.png), url(./img/task7/fish/4.png),
+              url(./img/task7/fish/5.png), url(./img/task7/fish/6.png),
+              url(./img/task7/fish/7.png), url(./img/task7/fish/8.png),
+              url(./img/task7/fish/9.png), url(./img/task7/fish/10.png),
+              url(./img/task7/fish/11.png), url(./img/task7/fish/12.png),
+              url(./img/task7/fish/13.png), url(./img/task7/fish/14.png),
+              url(./img/task7/fish/15.png);
+            background-repeat: no-repeat;
+            background-size:
+              220px, 180px, 50px, 40px, 30px, 40px, 50px, 80px, 40px, 40px,
+              70px, 40px, 40px, 60px, 40px, 40px, 40px;
+
+            background-position:
+              0px 300px,
+              220px 250px,
+              15px 450px,
+              530px 370px,
+              400px 300px,
+              450px 300px,
+              500px 300px,
+              350px 520px,
+              60px 300px,
+              300px 300px,
+              180px 480px,
+              120px 280px,
+              280px 560px,
+              420px 450px,
+              100px 520px,
+              200px 340px,
+              480px 500px;
+
+            top: 0;
+            left: 0;
+
+            animation: underwater-life 8s ease-in-out infinite;
+          }
+
+          @keyframes underwater-life {
+            0%,
+            100% {
+              background-position:
+                0px 300px,
+                220px 250px,
+                15px 450px,
+                530px 370px,
+                400px 300px,
+                450px 300px,
+                500px 300px,
+                350px 520px,
+                60px 300px,
+                300px 300px,
+                180px 480px,
+                120px 280px,
+                280px 560px,
+                420px 450px,
+                100px 520px,
+                200px 340px,
+                480px 500px;
+            }
+
+            25% {
+              background-position:
+                2px 301px,
+                216px 249px,
+                30px 445px,
+                515px 375px,
+                410px 298px,
+                445px 303px,
+                505px 297px,
+                320px 525px,
+                65px 302px,
+                295px 297px,
+                205px 475px,
+                123px 278px,
+                275px 563px,
+                425px 447px,
+                95px 522px,
+                204px 338px,
+                475px 503px;
+            }
+
+            50% {
+              background-position:
+                4px 300px,
+                214px 250px,
+                45px 452px,
+                510px 370px,
+                415px 302px,
+                440px 300px,
+                510px 301px,
+                300px 520px,
+                70px 298px,
+                290px 302px,
+                220px 482px,
+                125px 282px,
+                270px 560px,
+                430px 452px,
+                90px 518px,
+                206px 342px,
+                470px 497px;
+            }
+
+            75% {
+              background-position:
+                2px 299px,
+                217px 251px,
+                25px 455px,
+                525px 367px,
+                405px 301px,
+                445px 298px,
+                502px 303px,
+                330px 515px,
+                63px 297px,
+                297px 301px,
+                195px 485px,
+                122px 283px,
+                278px 558px,
+                422px 453px,
+                97px 517px,
+                202px 343px,
+                478px 498px;
+            }
+          }
+
+          &::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image:
+              url(./img/task7/bubbles/1.png), url(./img/task7/bubbles/2.png),
+              url(./img/task7/bubbles/3.png), url(./img/task7/bubbles/4.png);
+            background-repeat: no-repeat;
+            background-size: 30px, 10px, 10px, 20px;
+            background-position:
+              40px 250px,
+              70px 270px,
+              30px 270px,
+              45px 300px;
+            top: 0;
+            left: 0;
+
+            animation: bubbles 3s ease infinite;
+
+            @keyframes bubbles {
+              0% {
+                opacity: 0;
+                background-position:
+                  40px 550px,
+                  70px 570px,
+                  30px 570px,
+                  45px 600px;
+              }
+              25% {
+                opacity: 1;
+                background-position:
+                  45px 470px,
+                  65px 490px,
+                  35px 490px,
+                  40px 520px;
+              }
+
+              100% {
+                opacity: 0.2;
+
+                background-position:
+                  40px 250px,
+                  70px 270px,
+                  30px 270px,
+                  45px 300px;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
